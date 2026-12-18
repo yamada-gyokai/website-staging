@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="https://gyokai.jp/assets/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://yamada-gyokai.github.io/website-staging/">
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="株式会社 業務の改善">
+  <meta property="og:title" content="株式会社 業務の改善">
+  <meta property="og:description" content="現場が本来の価値を発揮できる仕組みを、ITでつくります。中小企業・スタートアップのIT活用・業務改善を支援します。">
+  <meta property="og:url" content="https://yamada-gyokai.github.io/website-staging/">
+  <meta property="og:image" content="https://gyokai.jp/assets/ogp-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gyokai.jp/assets/ogp-image.png">
+
+  <title>株式会社 業務の改善 | 現場が本来の価値を発揮できる仕組みを、ITでつくります。</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+          },
+          colors: {
+            ink: { DEFAULT: '#1f2937', light: '#4b5563', muted: '#9ca3af' },
+            ocean: {
+              50:  '#f0f6ff',
+              100: '#deeaff',
+              200: '#b8d0ff',
+              300: '#85afff',
+              500: '#3a6fd8',
+              600: '#2952b8',
+              700: '#1e3e96',
+              800: '#152f78',
+              900: '#0e2058',
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', sans-serif; color: #1f2937; line-height: 1.85; background: #fff; }
+    h1, h2, h3, .serif { font-family: 'Noto Serif JP', serif; }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Hero ── */
+    .hero-gradient {
+      background: linear-gradient(155deg, rgba(240,246,255,0.80) 0%, rgba(255,255,255,0.62) 55%, rgba(245,250,255,0.80) 100%), url('assets/main-image.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ── Section label ── */
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #2952b8;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    .label::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #3a6fd8;
+      flex-shrink: 0;
+    }
+
+    /* ── WHY section ── */
+    .why-p {
+      font-size: 0.95rem;
+      line-height: 2.15;
+      color: #374151;
+      margin-bottom: 1.5rem;
+    }
+    .why-quote {
+      border-left: 2px solid #85afff;
+      padding: 0.25rem 0 0.25rem 1.25rem;
+      margin: 2.5rem 0;
+    }
+    .why-quote p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e3e96;
+      line-height: 1.8;
+    }
+
+    /* ── Empathy items ── */
+    .empathy-item {
+      background: #fff;
+      border: 1px solid #e5edf7;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+    }
+    .empathy-item p { line-height: 1.85; color: #374151; }
+    .empathy-item .tag { font-size: 0.72rem; color: #9ca3af; margin-left: 0.5rem; }
+
+    /* ── Service card ── */
+    .service-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(41, 82, 184, 0.11);
+    }
+    a.service-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ── FAQ ── */
+    .faq-item details summary { list-style: none; cursor: pointer; }
+    .faq-item details summary::-webkit-details-marker { display: none; }
+
+    /* ── News card ── */
+    .news-card {
+      background: #fff;
+      border: 1px solid #e5edf7;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
+    }
+    .news-card:hover {
+      box-shadow: 0 6px 24px rgba(41, 82, 184, 0.08);
+      transform: translateY(-2px);
+    }
+    .news-thumb {
+      height: 152px;
+      background: #f0f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .news-body { padding: 20px 22px 24px; }
+    .news-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .news-category { font-size: 0.68rem; font-weight: 500; color: #2952b8; letter-spacing: 0.08em; }
+    .news-date { font-size: 0.68rem; color: #9ca3af; }
+    .news-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: #1f2937;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+    .news-excerpt { font-size: 0.78rem; color: #6b7280; line-height: 1.85; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f0f4f8; }
+    ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 3px; }
+
+    /* ── Honeypot（ボット対策：人間には非表示） ── */
+    .hp-field { display: none !important; }
+
+    /* ── Floating CTA ── */
+    .floating-cta {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+<!-- ─────────────────────────────────────────────
+     HEADER
+───────────────────────────────────────────── -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#">
+      <img src="https://gyokai.jp/assets/GyokaiLogoYoko.svg" alt="株式会社 業務の改善" class="h-10 w-auto">
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="services.html"  class="text-sm text-ink-light hover:text-ocean-700 transition-colors">サービス</a>
+      <a href="#process"       class="text-sm text-ink-light hover:text-ocean-700 transition-colors">進め方</a>
+      <a href="#why"           class="text-sm text-ink-light hover:text-ocean-700 transition-colors">想い</a>
+      <a href="#news"          class="text-sm text-ink-light hover:text-ocean-700 transition-colors">活動記録</a>
+      <a href="about.html"     class="text-sm text-ink-light hover:text-ocean-700 transition-colors">代表について</a>
+      <a href="#contact"  class="text-sm bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full font-medium transition-colors shadow-sm">
+        相談してみる
+      </a>
+    </nav>
+
+    <button id="mobile-toggle" class="md:hidden p-2 text-ink-muted hover:text-ocean-700 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-5">
+      <a href="services.html"  class="text-sm text-ink-light">サービス</a>
+      <a href="#process"       class="text-sm text-ink-light">進め方</a>
+      <a href="#why"           class="text-sm text-ink-light">想い</a>
+      <a href="#news"          class="text-sm text-ink-light">活動記録</a>
+      <a href="about.html"     class="text-sm text-ink-light">代表について</a>
+      <a href="#contact"  class="text-sm bg-ocean-700 text-white py-3 px-6 rounded-full text-center font-medium">相談してみる</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ─────────────────────────────────────────────
+     ① HERO
+───────────────────────────────────────────── -->
+<section class="hero-gradient relative overflow-hidden pt-44 pb-44 px-6">
+  <div class="absolute top-0 right-0 w-80 h-80 bg-ocean-100/20 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none"></div>
+
+  <div class="relative max-w-4xl mx-auto">
+    <div class="reveal mb-8">
+      <span class="text-xs text-ocean-500 tracking-widest">中小企業の現場改善パートナー</span>
+    </div>
+
+    <h1 class="reveal reveal-delay-1 text-3xl md:text-[42px] font-medium leading-tight text-gray-900 mb-8 tracking-tight">
+      日本を明るく元気にする。<br>
+      <span class="text-ocean-800">現場が本来の価値を<br>発揮できる仕組みを、ITでつくります。</span>
+    </h1>
+
+    <p class="reveal reveal-delay-2 text-sm text-ink-light leading-relaxed max-w-xl mb-14" style="line-height:2.1;">
+      「なんとかしたい」と思いながらも、<br>
+      なかなか前に進めない日が続いていませんか。<br>
+      問題は、頑張りが足りないのではなく——<br>
+      <span class="text-ink">仕組みが、合っていないことがほとんどです。</span>
+    </p>
+
+    <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-start gap-5">
+      <a href="#contact" class="border border-ocean-300 text-ocean-700 hover:border-ocean-500 hover:text-ocean-900 px-7 py-3 rounded-xl font-medium transition-colors duration-300 text-sm">
+        まずは話してみる
+      </a>
+      <a href="#why" class="text-sm text-ink-muted hover:text-ocean-600 transition-colors duration-200 pt-3">
+        なぜこの仕事をしているのか →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     ② WHY — なぜこの仕事をしているのか
+───────────────────────────────────────────── -->
+<section id="why" class="bg-white py-36 px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <div class="reveal mb-12">
+      <p class="label">なぜ、この仕事をしているのか</p>
+      <h2 class="text-3xl md:text-[36px] font-semibold text-gray-900 leading-tight">
+        頑張っている人が、<br>本来の力を発揮できる状態を作りたい。
+      </h2>
+    </div>
+
+    <div class="max-w-xl">
+      <p class="why-p reveal">
+        これまで多くの現場に関わってきました。一生懸命に取り組んでいるのに、なぜかうまくいかない。そういう場面を、何度も目の当たりにしてきました。
+      </p>
+
+      <p class="why-p reveal">
+        気づいたのは、うまくいかない理由のほとんどが「人の問題」ではなかったということです。流れが少し詰まっていたり、仕組みが噛み合っていなかったり、伝わるべきことが伝わっていなかったり。
+      </p>
+
+      <p class="why-p reveal">
+        そういう場所を少し整えるだけで、人は自然に動き始める。チームが前に進み始める。そういう変化を、何度も見てきました。
+      </p>
+
+      <div class="why-quote reveal">
+        <p>流れが整えば、人は自然と前へ進めます。</p>
+      </div>
+
+      <p class="why-p reveal">
+        だから私は、ITそのものを売りたいわけではありません。現場が本来の価値を発揮できる状態を作ること。そのために、時にはシステムを作り、時には整理を行い、時には壁打ちをしながら、一緒に前へ進める形を模索しています。
+      </p>
+
+      <div class="reveal mt-8 flex items-center gap-4">
+        <img src="https://gyokai.jp/assets/avatar.jpg" alt="山田 建太郎" class="w-12 h-12 rounded-full object-cover object-top flex-shrink-0">
+        <div>
+          <p class="text-sm font-medium text-gray-900">山田 建太郎</p>
+          <p class="text-xs text-ink-muted">株式会社 業務の改善 代表取締役</p>
+        </div>
+        <a href="about.html" class="ml-auto text-sm text-ocean-700 hover:text-ocean-900 transition-colors whitespace-nowrap hidden sm:block">
+          もう少し読んでみる →
+        </a>
+      </div>
+      <div class="reveal mt-4 sm:hidden">
+        <a href="about.html" class="text-sm text-ocean-700 hover:text-ocean-900 transition-colors">
+          もう少し読んでみる →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     ③ EMPATHY — こんな場面ありませんか
+───────────────────────────────────────────── -->
+<section class="bg-gray-50 py-36 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="reveal mb-12 flex flex-col md:flex-row md:items-center gap-10">
+      <div class="flex-1">
+        <p class="label">こんな場面、ありませんか</p>
+        <h2 class="text-3xl font-semibold text-gray-900 mb-3">
+          「なんとかしたい」のに、<br>前に進めない日が続いている。
+        </h2>
+        <p class="text-ink-light text-sm max-w-md leading-relaxed mt-4">
+          どれかひとつでも思い当たることがあれば、<br>きっと一緒に整理できます。
+        </p>
+      </div>
+      <div class="flex-shrink-0 flex items-center justify-center md:justify-end">
+        <img
+          src="https://gyokai.jp/assets/case-img_1.png"
+          alt="なんとかしたいという気持ちに共感するイラスト"
+          class="w-full max-w-xs object-contain"
+        >
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-3 mb-12">
+      <div class="empathy-item reveal">
+        <p>システムを入れたのに、<strong class="font-medium">現場がかえって忙しくなった。</strong><span class="tag">——そんな経験、ありませんか。</span></p>
+      </div>
+      <div class="empathy-item reveal reveal-delay-1">
+        <p>改善したいのに、<strong class="font-medium">どこから手をつければいいかわからない。</strong><span class="tag">——そういう状態でも相談できます。</span></p>
+      </div>
+      <div class="empathy-item reveal">
+        <p>IT会社と話しても、<strong class="font-medium">なんかかみ合わない、伝わらない。</strong><span class="tag">——それ、会話の構造の問題かもしれません。</span></p>
+      </div>
+      <div class="empathy-item reveal reveal-delay-1">
+        <p>できる人に集中しすぎて、<strong class="font-medium">その人が倒れたら機能しない。</strong><span class="tag">——いまのうちに整理できます。</span></p>
+      </div>
+      <div class="empathy-item reveal">
+        <p>忙しすぎて、<strong class="font-medium">改善のことを考える余裕すらない。</strong><span class="tag">——それが一番危ないサインです。</span></p>
+      </div>
+      <div class="empathy-item reveal reveal-delay-1">
+        <p>DXとか言われても、<strong class="font-medium">うちには大げさすぎる気がする。</strong><span class="tag">——小さく始められます。</span></p>
+      </div>
+    </div>
+
+    <div class="reveal bg-ocean-50 border border-ocean-100 rounded-2xl px-8 py-7 max-w-2xl mx-auto text-center">
+      <p class="text-gray-800 leading-relaxed">
+        少し整えるだけで、前に進める場合がほとんどです。<br>
+        <strong class="font-semibold">まずは、一緒に現状を整理することから始めましょう。</strong>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     ④ BRIDGE → SERVICES
+───────────────────────────────────────────── -->
+<section id="services" class="bg-white py-36 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="reveal mb-14">
+      <p class="label">だから、こういう形で支援しています</p>
+      <h2 class="text-3xl md:text-4xl font-semibold text-gray-900 mb-4">3つのかかわり方</h2>
+      <p class="text-ink-light max-w-xl text-sm leading-relaxed">
+        状況や課題に合わせて、最適な関わり方を選べます。<br>
+        「どれがいいかわからない」場合は、まず相談から始めましょう。
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- サービス 1 -->
+      <a href="it-consulting.html" class="service-card reveal border border-gray-200 rounded-2xl p-8">
+        <div class="w-11 h-11 bg-ocean-50 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </div>
+        <p class="text-xs font-medium text-ocean-500 mb-2 tracking-wide">意思決定支援</p>
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">ITなんでも相談</h3>
+        <p class="text-sm text-ink-light leading-relaxed mb-6">
+          課題の背景や本当の目的を整理し、改善ロードマップを作ります。1〜3ヶ月で、納得して次の一手を決められる状態を目指します。
+        </p>
+        <ul class="text-sm text-ink-muted space-y-2">
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 課題の可視化</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 改善ロードマップ作成</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> ROIの整理</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 次の一手の意思決定</li>
+        </ul>
+        <div class="mt-6 pt-5 border-t border-gray-100">
+          <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ocean-700">
+            詳しく見る
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- サービス 2 -->
+      <a href="support.html" class="service-card reveal reveal-delay-1 border-2 border-ocean-500 rounded-2xl p-8 relative shadow-md">
+        <div class="absolute -top-3.5 left-6">
+          <span class="bg-ocean-500 text-white text-xs font-medium px-3 py-1 rounded-full">もっとも選ばれています</span>
+        </div>
+        <div class="w-11 h-11 bg-ocean-50 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <p class="text-xs font-medium text-ocean-500 mb-2 tracking-wide">課題解決支援</p>
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">伴走型改善支援</h3>
+        <p class="text-sm text-ink-light leading-relaxed mb-6">
+          課題解決を目指しながら、状況に応じて役割を変え、ゴール達成まで伴走します。計画通りに進めることではなく、成果につながる状態を作ることを重視します。
+        </p>
+        <ul class="text-sm text-ink-muted space-y-2">
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 課題の再整理</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 優先順位の見直し</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 現場との調整</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 改善の推進</li>
+        </ul>
+        <div class="mt-6 pt-5 border-t border-gray-100">
+          <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ocean-700">
+            詳しく見る
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- サービス 3 -->
+      <a href="development.html" class="service-card reveal reveal-delay-2 border border-gray-200 rounded-2xl p-8">
+        <div class="w-11 h-11 bg-ocean-50 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-5 h-5 text-ocean-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+        </div>
+        <p class="text-xs font-medium text-ocean-500 mb-2 tracking-wide">開発プロジェクト支援</p>
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">本格開発支援</h3>
+        <p class="text-sm text-ink-light leading-relaxed mb-6">
+          開発プロジェクトを成功させるために、経営・現場・開発会社をつなぎながら、導入後の成果まで見据えて支援します。
+        </p>
+        <ul class="text-sm text-ink-muted space-y-2">
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 要件整理</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 開発会社選定</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> プロジェクト推進</li>
+          <li class="flex items-start gap-2"><span class="text-ocean-400 mt-px">✓</span> 運用定着支援</li>
+        </ul>
+        <div class="mt-6 pt-5 border-t border-gray-100">
+          <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ocean-700">
+            詳しく見る
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <div class="reveal mt-10 text-center">
+      <a href="services.html" class="inline-flex items-center gap-2 text-sm font-medium text-ocean-700 hover:text-ocean-900 transition-colors group">
+        各サービスの詳細を見る
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     PROCESS — 流れ
+───────────────────────────────────────────── -->
+<section id="process" class="bg-gray-50 py-36 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="reveal mb-14 flex flex-col md:flex-row md:items-center gap-10">
+      <div class="flex-1">
+        <p class="label">進め方</p>
+        <h2 class="text-3xl md:text-[32px] font-semibold text-gray-900 mb-3">こんなふうに進めます</h2>
+        <p class="text-ink-light text-sm max-w-xl leading-relaxed">
+          「なんかうまくいっていない」だけで大丈夫。<br>
+          まず流れを整えることから、一緒に始めます。
+        </p>
+      </div>
+      <div class="flex-shrink-0 flex items-center justify-center md:justify-end">
+        <img
+          src="https://gyokai.jp/assets/progress-img_2.png"
+          alt="こんなふうに進めますのイラスト"
+          class="w-full max-w-xs object-contain"
+        >
+      </div>
+    </div>
+
+    <!-- ── Desktop ── -->
+    <div class="hidden md:block">
+
+      <!-- Step flow -->
+      <div class="mb-10">
+        <div class="relative">
+          <!-- Connecting line -->
+          <div class="absolute h-px bg-ocean-100" style="top:16px; left:calc(100%/14); right:calc(100%/14);"></div>
+          <!-- Steps -->
+          <div class="grid grid-cols-7 reveal">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">1</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">課題<br>整理</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">2</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">課題の<br>可視化</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">3</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">解決<br>提案</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">4</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">小さく<br>試す</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">5</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">開発</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">6</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">定着</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full border border-ocean-200 bg-white flex items-center justify-center relative z-10 mb-2">
+                <span class="text-[10px] font-medium text-ocean-400">7</span>
+              </div>
+              <span class="text-[11px] text-gray-600 text-center leading-snug">改善<br>循環</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coverage section label -->
+      <div class="mb-4">
+        <p class="text-[10px] text-ink-muted tracking-widest">各サービスが支援するフェーズ</p>
+      </div>
+
+      <!-- Coverage bars -->
+      <div class="space-y-3">
+
+        <!-- ITなんでも相談: steps 1–3 + オプション（PoC）: step 4 -->
+        <div class="reveal">
+          <div class="relative h-7">
+            <div class="absolute left-0 top-0 h-full rounded-full bg-ocean-50 border border-ocean-200 flex items-center justify-center" style="width:calc(3/7*100%)">
+              <span class="text-[10px] text-ocean-500 font-medium tracking-wide whitespace-nowrap">ITなんでも相談</span>
+            </div>
+            <div class="absolute top-0 h-full rounded-full bg-ocean-50 border border-ocean-200 flex items-center justify-center" style="left:calc(3/7*100%); width:calc(1/7*100%)">
+              <span class="text-[10px] text-ocean-600 font-medium tracking-wide whitespace-nowrap">オプション</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 伴走型改善支援: steps 1–7 -->
+        <div class="reveal">
+          <div class="relative h-7">
+            <div class="absolute inset-0 rounded-full bg-ocean-100 border border-ocean-300 flex items-center justify-center">
+              <span class="text-[10px] text-ocean-700 font-medium tracking-wide whitespace-nowrap">伴走型改善支援</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本格開発支援: steps 4–7 -->
+        <div class="reveal">
+          <div class="relative h-7">
+            <div class="absolute top-0 right-0 h-full rounded-full bg-ocean-50 border border-ocean-200 flex items-center justify-center" style="left:calc(4/7*100%)">
+              <span class="text-[10px] text-ocean-500 font-medium tracking-wide whitespace-nowrap">本格開発支援</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Mobile ── -->
+    <div class="md:hidden">
+
+      <!-- Vertical step list -->
+      <div class="reveal">
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center w-7 flex-shrink-0">
+            <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center"><span class="text-[9px] font-medium text-ocean-400">1</span></div>
+            <div class="w-px bg-ocean-100 my-1.5" style="min-height:20px; flex:1;"></div>
+          </div>
+          <div class="pt-1 pb-4"><span class="text-sm font-medium text-gray-700">課題整理</span></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center w-7 flex-shrink-0">
+            <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center"><span class="text-[9px] font-medium text-ocean-400">2</span></div>
+            <div class="w-px bg-ocean-100 my-1.5" style="min-height:20px; flex:1;"></div>
+          </div>
+          <div class="pt-1 pb-4"><span class="text-sm font-medium text-gray-700">課題の可視化</span></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center w-7 flex-shrink-0">
+            <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center"><span class="text-[9px] font-medium text-ocean-400">3</span></div>
+            <div class="w-px bg-ocean-100 my-1.5" style="min-height:20px; flex:1;"></div>
+          </div>
+          <div class="pt-1 pb-4"><span class="text-sm font-medium text-gray-700">解決提案</span></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center w-7 flex-shrink-0">
+            <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center"><span class="text-[9px] font-medium text-ocean-400">4</span></div>
+            <div class="w-px bg-ocean-100 my-1.5" style="min-height:20px; flex:1;"></div>
+          </div>
+          <div class="pt-1 pb-4"><span class="text-sm font-medium text-gray-700">小さく試す</span></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center w-7 flex-shrink-0">
+            <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center"><span class="text-[9px] font-medium text-ocean-400">5</span></div>
+            <div class="w-px bg-ocean-100 my-1.5" style="min-height:20px; flex:1;"></div>
+          </div>
+          <div class="pt-1 pb-4"><span class="text-sm font-medium text-gray-700">開発</span></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex flex-col items-center w-7 flex-shrink-0">
+            <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center"><span class="text-[9px] font-medium text-ocean-400">6</span></div>
+            <div class="w-px bg-ocean-100 my-1.5" style="min-height:20px; flex:1;"></div>
+          </div>
+          <div class="pt-1 pb-4"><span class="text-sm font-medium text-gray-700">定着</span></div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-7 h-7 rounded-full border border-ocean-200 bg-white flex items-center justify-center flex-shrink-0"><span class="text-[9px] font-medium text-ocean-400">7</span></div>
+          <div class="pt-1"><span class="text-sm font-medium text-gray-700">改善循環</span></div>
+        </div>
+      </div>
+
+      <!-- Mobile coverage -->
+      <div class="mt-10 pt-8 border-t border-gray-200 reveal">
+        <p class="text-[10px] text-ink-muted tracking-widest mb-5">各サービスが支援するフェーズ</p>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="h-5 rounded-full bg-ocean-50 border border-ocean-200 flex items-center px-3 flex-shrink-0">
+              <span class="text-[10px] text-ocean-500 font-medium whitespace-nowrap">ITなんでも相談</span>
+            </div>
+            <span class="text-[10px] text-ink-muted">1〜3</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="h-5 rounded-full bg-ocean-50 border border-ocean-200 flex items-center px-3 flex-shrink-0">
+              <span class="text-[10px] text-ocean-600 font-medium whitespace-nowrap">オプション</span>
+            </div>
+            <span class="text-[10px] text-ink-muted">4</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="h-5 rounded-full bg-ocean-100 border border-ocean-300 flex items-center px-3 flex-shrink-0">
+              <span class="text-[10px] text-ocean-700 font-medium whitespace-nowrap">伴走型改善支援</span>
+            </div>
+            <span class="text-[10px] text-ink-muted">1〜7</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="h-5 rounded-full bg-ocean-50 border border-ocean-200 flex items-center px-3 flex-shrink-0">
+              <span class="text-[10px] text-ocean-500 font-medium whitespace-nowrap">本格開発支援</span>
+            </div>
+            <span class="text-[10px] text-ink-muted">4〜7</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     FAQ
+───────────────────────────────────────────── -->
+<section class="bg-white py-28 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="reveal mb-12">
+      <p class="label">よくある質問</p>
+      <h2 class="text-3xl font-semibold text-gray-900">相談前の不安、解消します。</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. 相談だけでもいいですか？</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          もちろんです。まずは状況を整理するだけでも構いません。相談したからといって、契約を強要することはありません。
+        </div>
+      </details>
+
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. 小さな会社でも対応してもらえますか？</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          はい。むしろ中小企業・小規模事業者の支援が中心です。規模ではなく、「本気で改善したい」という気持ちを大切にしています。
+        </div>
+      </details>
+
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. IT知識がなくても大丈夫ですか？</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          まったく問題ありません。専門用語を使わず、現場の言葉で話し合います。「ITのことはよくわからない」という状態でのご相談が、むしろ多いです。
+        </div>
+      </details>
+
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. 費用はどのくらいかかりますか？</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          状況やサービス内容によって異なります。初回ヒアリングは無料です。その後、状況に合わせた見積もりをご提示します。押し売りは一切しません。
+        </div>
+      </details>
+
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. 今すぐ導入するつもりはないのですが…</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          それで全く構いません。「今後どうすればいいか整理したい」という段階の相談も多いです。一緒に現状を整理するだけで、見えてくるものがあります。
+        </div>
+      </details>
+
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. 対応できる業種に制限はありますか？</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          <p class="mb-2">特定の業種に限定していません。</p>
+          <p class="mb-2">これまで、印刷業、IT企業、個人事業主、スタートアップなど、さまざまな立場の方とご一緒してきました。</p>
+          <p class="mb-2">私がご支援するのは特定業界の専門知識というよりも、課題の整理や改善の進め方、仕組みづくりです。そのため、業種が違っても共通する課題についてはご支援できることが多くあります。</p>
+          <p>まずはお気軽にご相談ください。</p>
+        </div>
+      </details>
+
+      <details class="faq-item reveal group bg-gray-50 rounded-xl border border-gray-100">
+        <summary class="flex items-center justify-between px-6 py-5">
+          <span class="font-medium text-ink text-sm">Q. 全国対応していますか？</span>
+          <svg class="w-4 h-4 text-ink-muted group-open:rotate-180 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </summary>
+        <div class="px-6 pb-5 text-sm text-ink-light leading-relaxed">
+          <p class="mb-2">はい。基本的にはオンラインで全国対応しています。打ち合わせや伴走支援は、Zoom や Google Meet などを利用して進めています。</p>
+          <p>また、状況に応じて対面での対応も可能です。その場合は交通費・宿泊費などの実費をご負担いただく形となりますが、現場を見ながら進めた方が効果的なケースでは、訪問対応も含めてご相談いただけます。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     ⑥ NEWS & STORIES
+───────────────────────────────────────────── -->
+<section id="news" class="bg-ocean-50 py-28 px-6">
+  <div class="max-w-4xl mx-auto">
+
+    <div class="reveal mb-12">
+      <p class="label">News &amp; Stories</p>
+      <h2 class="text-3xl font-semibold text-gray-900 mb-3">実際に動いていること</h2>
+      <p class="text-ink-light text-sm max-w-md leading-relaxed">
+        考えていること、起きていること、小さな変化を、少しずつ書いています。
+      </p>
+    </div>
+
+    <div id="news-grid" class="grid md:grid-cols-3 gap-5">
+
+      <!-- 募集LP -->
+      <article class="news-card reveal" data-slug="new-service">
+        <a href="new-service.html" class="block group">
+          <div class="news-thumb">
+            <img src="https://gyokai.jp/assets/service-img_1.png" alt="新しいサービスを一緒に考えてくれる方を募集しています" class="h-full object-contain py-3">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-category">お知らせ</span>
+              <span class="news-date">2026年12月</span>
+            </div>
+            <h3 class="news-title group-hover:text-ocean-700 transition-colors">
+              新しいサービスを一緒に考えてくれる方を募集しています
+            </h3>
+            <p class="news-excerpt">
+              ITや経営で困っている中小企業の経営者・個人事業主の方へ。設計の段階から参加してもらう形で、まず3名の方を募集します。ここまでのやり取りでお金は発生しません。
+            </p>
+          </div>
+        </a>
+      </article>
+
+      <!-- 記事 1 -->
+      <article class="news-card reveal" data-slug="why-kochi">
+        <a href="articles/why-kochi.html" class="block group">
+          <div class="news-thumb">
+            <img src="https://gyokai.jp/assets/story_kochi.jpg" alt="なぜ高知に会社を置いているのか" class="w-full h-full object-cover">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-category">想い</span>
+              <span class="news-date">2026年6月</span>
+            </div>
+            <h3 class="news-title group-hover:text-ocean-700 transition-colors">
+              なぜ高知に会社を置いているのか
+            </h3>
+            <p class="news-excerpt">
+              東京を拠点に活動しながら、なぜ高知に会社を置いているのか——地方への思いと、高知で見つけた自分の役割を書きました。
+            </p>
+          </div>
+        </a>
+      </article>
+
+      <!-- 記事 2 -->
+      <article class="news-card reveal reveal-delay-1" data-slug="resource-investment">
+        <a href="articles/resource-investment.html" class="block group">
+          <div class="news-thumb">
+            <img src="https://gyokai.jp/assets/story_resource.jpg" alt="なぜ私はリソース投資をするのか" class="w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-category">STORY</span>
+              <span class="news-date">2026年6月</span>
+            </div>
+            <h3 class="news-title group-hover:text-ocean-700 transition-colors">
+              なぜ私はリソース投資をするのか
+            </h3>
+            <p class="news-excerpt">
+              時間や知恵を先に投資する理由。私が大切にしているリソース投資という考え方について。
+            </p>
+          </div>
+        </a>
+      </article>
+
+      <!-- 記事 3 -->
+      <article class="news-card reveal reveal-delay-2" data-slug="homepage-renewal">
+        <a href="articles/homepage-renewal.html" class="block group">
+          <div class="news-thumb">
+            <img src="https://gyokai.jp/assets/story_hprenew.png" alt="ホームページをリニューアルしました" class="w-full h-full object-cover">
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="news-category">サイトについて</span>
+              <span class="news-date">2026年6月</span>
+            </div>
+            <h3 class="news-title group-hover:text-ocean-700 transition-colors">
+              ホームページをリニューアルしました
+            </h3>
+            <p class="news-excerpt">
+              「IT会社のサイト」ではなく、なぜこの仕事をしているのかを伝えるサイトへ。リニューアルしました。
+            </p>
+          </div>
+        </a>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     ⑦ CONTACT — 静かなCTA
+───────────────────────────────────────────── -->
+<section id="contact" class="bg-ocean-900 py-28 px-6">
+  <div class="max-w-2xl mx-auto">
+
+    <div class="reveal text-center mb-14">
+      <p class="text-ocean-400 text-xs tracking-widest mb-5">お問い合わせ</p>
+      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6 leading-tight">
+        「こういう相談って、<br>していいのかな」
+      </h2>
+      <p class="text-ocean-300 leading-relaxed text-sm">
+        そのくらいの気持ちで、声をかけてください。<br>
+        整理できていなくても、何から話せばいいかわからなくても、大丈夫です。
+      </p>
+    </div>
+
+    <form id="contact-form" class="reveal bg-white rounded-2xl p-8 md:p-10" onsubmit="handleSubmit(event)">
+      <div class="grid md:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label class="block text-sm font-medium text-ink mb-2">お名前 <span class="text-red-400">*</span></label>
+          <input id="form-name" type="text" required placeholder="山田 太郎"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-ocean-400 focus:ring-2 focus:ring-ocean-100 transition-all">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-ink mb-2">会社名</label>
+          <input id="form-company" type="text" placeholder="株式会社○○"
+            class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-ocean-400 focus:ring-2 focus:ring-ocean-100 transition-all">
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-ink mb-2">メールアドレス <span class="text-red-400">*</span></label>
+        <input id="form-email" type="email" required placeholder="yamada@example.com"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-ocean-400 focus:ring-2 focus:ring-ocean-100 transition-all">
+      </div>
+
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-ink mb-2">気になっていること・相談したいこと</label>
+        <textarea id="form-message" rows="5" placeholder="どんな小さなことでも構いません。「なんとかしたい」という気持ちだけでも大丈夫です。"
+          class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-ocean-400 focus:ring-2 focus:ring-ocean-100 transition-all resize-none"></textarea>
+      </div>
+
+      <!-- Honeypot: ボットが自動入力するフィールド。人間には非表示 -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="form-website">Website</label>
+        <input id="form-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button id="form-submit" type="submit"
+        class="w-full bg-ocean-700 hover:bg-ocean-800 text-white py-4 rounded-xl font-medium transition-all hover:shadow-lg duration-200 text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+        送信する
+      </button>
+
+      <p id="form-error" class="hidden text-xs text-red-400 text-center mt-4 leading-relaxed"></p>
+
+      <p class="text-xs text-gray-400 text-center mt-4 leading-relaxed">
+        営業の連絡はしません。まずはお話を聞かせてください。
+      </p>
+
+      <div class="mt-5 border-t border-ocean-800 pt-5 text-center space-y-2">
+        <p class="text-xs font-medium text-red-400 leading-relaxed">
+          ※ 営業・勧誘・セールスを目的としたお問い合わせには、返信しておりません。
+        </p>
+        <p class="text-xs text-gray-500 leading-relaxed">
+          法令に抵触する内容、公序良俗に反する内容、反社会的勢力に関係する内容についても、ご相談をお受けできません。あらかじめご了承ください。
+        </p>
+      </div>
+    </form>
+
+    <div id="form-success" class="hidden text-white mt-8 text-center">
+      <p class="text-ocean-400 text-xs tracking-widest mb-10">ありがとうございます。</p>
+      <p class="text-white text-[15px] leading-loose mb-8">
+        内容を確認し、<br>
+        通常2営業日以内にご連絡します。
+      </p>
+      <p class="text-ocean-300 text-sm leading-loose mb-8">
+        整理できていなくても大丈夫です。<br>
+        まずはお話を聞かせてください。
+      </p>
+      <p class="text-white text-xs leading-relaxed">
+        ※ 営業・勧誘・セールスを目的としたお問い合わせには返信しておりません。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─────────────────────────────────────────────
+     FOOTER
+───────────────────────────────────────────── -->
+<footer class="bg-gray-900 py-14 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between gap-8 mb-10">
+      <div>
+        <div class="text-xs text-gray-500 mb-1">株式会社</div>
+        <div class="text-xl font-bold text-white mb-3">業務の改善</div>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          現場が本来の価値を発揮できる仕組みを、<br>ITでつくります。
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-10">
+        <div>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">サービス</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="it-consulting.html" class="hover:text-white transition-colors">ITなんでも相談</a></li>
+            <li><a href="support.html"       class="hover:text-white transition-colors">伴走型改善支援</a></li>
+            <li><a href="development.html"   class="hover:text-white transition-colors">本格開発支援</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">会社情報</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="about.html"   class="hover:text-white transition-colors">代表について</a></li>
+            <li><a href="#process"     class="hover:text-white transition-colors">進め方</a></li>
+            <li><a href="#contact"     class="hover:text-white transition-colors">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">その他</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="articles/resource-investment.html" class="hover:text-white transition-colors">リソース投資への応援</a></li>
+            <li><a href="privacy.html" class="hover:text-white transition-colors">プライバシーポリシー</a></li>
+            <li><a href="tokusho.html" class="hover:text-white transition-colors">特定商取引法に基づく表記</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6">
+      <p class="text-xs text-gray-600">© 2026 株式会社 業務の改善. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Floating CTA (mobile) -->
+<div class="floating-cta md:hidden">
+  <a href="#contact" class="flex items-center gap-2 bg-ocean-700 text-white text-sm font-medium px-6 py-3.5 rounded-full shadow-xl hover:bg-ocean-800 transition-all">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+    </svg>
+    まず相談してみる
+  </a>
+</div>
+
+
+<script>
+  // Mobile menu
+  const toggle = document.getElementById('mobile-toggle')
+  const menu   = document.getElementById('mobile-menu')
+  toggle.addEventListener('click', () => menu.classList.toggle('hidden'))
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')))
+
+  // Header shadow
+  const header = document.getElementById('site-header')
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('shadow-md', window.scrollY > 20)
+  }, { passive: true })
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target) }
+    })
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' })
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+
+  // Contact form
+  const _formLoadTime = Date.now()
+
+  function showFormError(msg) {
+    const errEl = document.getElementById('form-error')
+    errEl.textContent = msg
+    errEl.classList.remove('hidden')
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    // ステージング環境では実際の問い合わせを送信しない
+    showFormError('ステージング環境のため、実際には送信されません。')
+    return
+    const form  = document.getElementById('contact-form')
+    const btn   = document.getElementById('form-submit')
+    const errEl = document.getElementById('form-error')
+
+    errEl.classList.add('hidden')
+    errEl.textContent = ''
+
+    // ① Honeypot チェック（値が入っていたらボット判定）
+    if (document.getElementById('form-website').value) return
+
+    // ② 送信時間チェック（表示から3秒未満はボット判定）
+    const elapsedMs = Date.now() - _formLoadTime
+    if (elapsedMs < 3000) {
+      showFormError('しばらくお待ちいただいてから再度送信してください。')
+      return
+    }
+
+    // ③ お問い合わせ内容の文字数チェック（20文字以上必須）
+    const message = document.getElementById('form-message').value.trim()
+    if (message.length < 20) {
+      showFormError('お問い合わせ内容は20文字以上でご入力ください。')
+      return
+    }
+
+    // ④ 名前の日本語チェック（ひらがな・カタカナ・漢字を1文字以上）
+    const nameVal = document.getElementById('form-name').value.trim()
+    const countJp = str => (str.match(/[぀-ヿ一-鿿]/g) || []).length
+    if (countJp(nameVal) < 1) {
+      showFormError('お名前には日本語（ひらがな・カタカナ・漢字）を含めてください。')
+      return
+    }
+
+    // ⑤ 本文の日本語チェック（3文字以上）
+    if (countJp(message) < 3) {
+      showFormError('お問い合わせ内容には日本語（ひらがな・カタカナ・漢字）を3文字以上含めてください。')
+      return
+    }
+
+    btn.disabled    = true
+    btn.textContent = '送信中...'
+
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycbyShc4G278-bjchUtxB3vgsnT9g5gA92zZf6KYHhsC3woXkoBmxVp-dznCZ7vY7XjnoLw/exec', {
+        method:  'POST',
+        mode:    'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:       document.getElementById('form-name').value,
+          company:    document.getElementById('form-company').value,
+          email:      document.getElementById('form-email').value,
+          message:    message,
+          website:    document.getElementById('form-website').value,
+          elapsed_ms: elapsedMs,
+        }),
+      })
+      form.reset()
+      form.style.opacity    = '0'
+      form.style.transition = 'opacity 0.5s'
+      setTimeout(() => {
+        form.style.display = 'none'
+        document.getElementById('form-success').classList.remove('hidden')
+      }, 500)
+    } catch (err) {
+      showFormError('送信に失敗しました。時間をおいて再度お試しください。')
+      btn.disabled    = false
+      btn.textContent = '送信する'
+    }
+  }
+
+  // Smooth scroll (fixed header offset)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href')
+      if (id === '#') return
+      const target = document.querySelector(id)
+      if (!target) return
+      e.preventDefault()
+      const top = target.getBoundingClientRect().top + window.scrollY - 72
+      window.scrollTo({ top, behavior: 'smooth' })
+    })
+  })
+</script>
+
+</body>
+</html>

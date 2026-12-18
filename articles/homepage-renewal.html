@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="https://gyokai.jp/assets/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://yamada-gyokai.github.io/website-staging/articles/homepage-renewal.html">
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="株式会社 業務の改善">
+  <meta property="og:title" content="ホームページをリニューアルしました | 株式会社 業務の改善">
+  <meta property="og:description" content="「IT会社っぽかった」から「想いと実務をつなぐサイト」へ。リニューアルの背景と込めた想いをまとめました。">
+  <meta property="og:url" content="https://yamada-gyokai.github.io/website-staging/articles/homepage-renewal.html">
+  <meta property="og:image" content="https://gyokai.jp/assets/ogp-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gyokai.jp/assets/ogp-image.png">
+
+  <title>ホームページをリニューアルしました | 株式会社 業務の改善</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+          },
+          colors: {
+            ink: { DEFAULT: '#2d3a50', light: '#4a5a72', muted: '#6b7a90' },
+            ocean: {
+              50:  '#f0f6ff',
+              100: '#deeaff',
+              200: '#b8d0ff',
+              300: '#85afff',
+              500: '#3a6fd8',
+              600: '#2952b8',
+              700: '#1e3e96',
+              800: '#152f78',
+              900: '#0e2058',
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', sans-serif; color: #2d3a50; background: #fff; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f0f4f8; }
+    ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 3px; }
+
+    /* ── reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── prose コンテナ ── */
+    .prose-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── パンくず ── */
+    .prose-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #9fb3cc;
+      margin-bottom: 2.5rem;
+    }
+    .prose-breadcrumb a {
+      color: #9fb3cc;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .prose-breadcrumb a:hover { color: #2952b8; }
+
+    /* ── メタ ── */
+    .prose-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .prose-category {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: #2952b8;
+      background: #f0f6ff;
+      padding: 3px 12px;
+      border-radius: 100px;
+    }
+    .prose-date {
+      font-size: 0.75rem;
+      color: #9fb3cc;
+    }
+
+    /* ── H1 ── */
+    .prose-h1 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.7;
+      color: #2d3a50;
+      letter-spacing: 0.015em;
+      margin-bottom: 1.75rem;
+    }
+    @media (min-width: 640px) {
+      .prose-h1 { font-size: 2rem; }
+    }
+
+    /* ── リード ── */
+    .prose-lead {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.93rem;
+      line-height: 2.25;
+      color: #1f2937;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid #deeaff;
+    }
+
+    /* ── ヒーロー画像エリア ── */
+    .prose-figure {
+      margin: 0 0 3.5rem;
+    }
+    .prose-hero-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px rgba(41, 82, 184, 0.08);
+    }
+    .prose-hero-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #f0f6ff 0%, #deeaff 100%);
+      border-radius: 14px;
+      border: 1px solid #c8dcf8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .prose-figcaption {
+      font-size: 0.72rem;
+      color: #9fb3cc;
+      text-align: center;
+      margin-top: 0.65rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── 本文テキスト ── */
+    .prose-p {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.95rem;
+      line-height: 2.25;
+      color: #1f2937;
+      margin-bottom: 2rem;
+    }
+
+    /* ── リスト ── */
+    .prose-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.25rem 0 2rem 0.5rem;
+    }
+    .prose-list li {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 2.15;
+      padding: 0.3em 0 0.3em 1.75em;
+      position: relative;
+    }
+    .prose-list li::before {
+      content: '';
+      position: absolute;
+      left: 0.5em;
+      top: 1.05em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #85afff;
+    }
+
+    /* ── H2 ── */
+    .prose-h2 {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2d3a50;
+      line-height: 1.7;
+      margin-top: 4.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid #deeaff;
+    }
+    @media (min-width: 640px) {
+      .prose-h2 { font-size: 1.3rem; }
+    }
+
+    /* ── 強調文（旧プルクオート） ── */
+    .prose-pullquote {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1f2937;
+      line-height: 2.25;
+      margin-bottom: 2rem;
+    }
+
+    /* ── 区切り線 ── */
+    .prose-divider {
+      border: none;
+      border-top: 1px solid #deeaff;
+      margin: 3.5rem 0;
+    }
+
+    /* ── CTA ── */
+    .prose-cta {
+      background: #f0f6ff;
+      border: 1px solid #deeaff;
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-top: 4rem;
+      text-align: center;
+    }
+    .prose-cta-title {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2d3a50;
+      margin-bottom: 0.65rem;
+      line-height: 1.7;
+    }
+    .prose-cta-body {
+      font-size: 0.82rem;
+      color: #374151;
+      line-height: 2;
+      margin-bottom: 1.25rem;
+    }
+    .prose-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #1e3e96;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .prose-cta-link:hover { color: #0e2058; }
+
+    /* ── 戻るリンク ── */
+    .prose-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #9fb3cc;
+      text-decoration: none;
+      margin-top: 3rem;
+      transition: color 0.2s;
+    }
+    .prose-back:hover { color: #2952b8; }
+  </style>
+</head>
+
+<body class="antialiased">
+
+<!-- ─────────────────────────────────────────────
+     HEADER
+───────────────────────────────────────────── -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="../index.html">
+      <img src="https://gyokai.jp/assets/GyokaiLogoYoko.svg" alt="株式会社 業務の改善" class="h-10 w-auto">
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="../services.html"      class="text-sm text-ink-light hover:text-ocean-700 transition-colors">サービス</a>
+      <a href="../index.html#process" class="text-sm text-ink-light hover:text-ocean-700 transition-colors">進め方</a>
+      <a href="../index.html#why"         class="text-sm text-ink-light hover:text-ocean-700 transition-colors">想い</a>
+      <a href="../index.html#news"    class="text-sm text-ink-light hover:text-ocean-700 transition-colors">活動記録</a>
+      <a href="../about.html"         class="text-sm text-ink-light hover:text-ocean-700 transition-colors">代表について</a>
+      <a href="../index.html#contact" class="text-sm bg-ocean-700 hover:bg-ocean-800 text-white px-6 py-2.5 rounded-full font-medium transition-colors shadow-sm">
+        相談してみる
+      </a>
+    </nav>
+
+    <button id="mobile-toggle" class="md:hidden p-2 text-ink-muted hover:text-ocean-700 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex flex-col gap-5">
+      <a href="../services.html"      class="text-sm text-ink-light">サービス</a>
+      <a href="../index.html#process" class="text-sm text-ink-light">進め方</a>
+      <a href="../index.html#why"         class="text-sm text-ink-light">想い</a>
+      <a href="../index.html#news"    class="text-sm text-ink-light">活動記録</a>
+      <a href="../about.html"         class="text-sm text-ink-light">代表について</a>
+      <a href="../index.html#contact" class="text-sm bg-ocean-700 text-white py-3 px-6 rounded-full text-center font-medium">相談してみる</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ─────────────────────────────────────────────
+     MAIN
+───────────────────────────────────────────── -->
+<main class="pt-28 pb-28">
+  <div class="prose-wrap">
+
+    <!-- パンくず -->
+    <nav class="prose-breadcrumb reveal">
+      <a href="../index.html">ホーム</a>
+      <span>/</span>
+      <a href="#">サイトについて</a>
+      <span>/</span>
+      <span>ホームページをリニューアルしました</span>
+    </nav>
+
+    <!-- カテゴリ・日付 -->
+    <div class="prose-meta reveal">
+      <span class="prose-category">サイトについて</span>
+      <span class="prose-date">2026年6月</span>
+    </div>
+
+    <!-- タイトル -->
+    <h1 class="prose-h1 reveal">ホームページをリニューアルしました</h1>
+
+    <!-- リード -->
+    <p class="prose-lead reveal">
+      ホームページをリニューアルしました。以前のホームページでも、私の考えや活動は伝わっていたと思います。ただ、その考えが「皆さんの仕事にどう役立つのか」までは十分に伝えられていませんでした。今回は「想いを伝えるサイト」から「想いと実務をつなぐサイト」へ整理し直しました。
+    </p>
+
+    <!-- ヒーロー画像 -->
+    <figure class="prose-figure reveal">
+      <img src="https://gyokai.jp/assets/story_hprenew.png" alt="ホームページをリニューアルしました" class="prose-hero-img">
+    </figure>
+
+    <!-- ── 本文 ────────────────────────────────── -->
+
+    <p class="prose-p reveal">
+      以前のホームページでは、私の考えや活動について多く発信していました。
+    </p>
+
+    <ul class="prose-list reveal">
+      <li>なぜこの仕事をしているのか。</li>
+      <li>なぜ地域や社会の課題に関心を持っているのか。</li>
+      <li>なぜリソース投資という考え方を大切にしているのか。</li>
+    </ul>
+
+    <p class="prose-p reveal">
+      それらは今でも変わらず大切にしている考えです。
+    </p>
+
+    <p class="prose-p reveal">
+      ただ、その一方で、
+    </p>
+
+    <blockquote class="prose-pullquote reveal">
+      「結局、何を相談できる人なのか分からない」
+    </blockquote>
+
+    <p class="prose-p reveal">
+      という状態になっていたようにも感じていました。
+    </p>
+
+    <p class="prose-p reveal">
+      私はこれまで、多くの現場で、
+    </p>
+
+    <ul class="prose-list reveal">
+      <li>システムを導入したのに使われない</li>
+      <li>IT会社との会話が噛み合わない</li>
+      <li>現場だけが疲弊していく</li>
+      <li>経営と現場の温度差が埋まらない</li>
+    </ul>
+
+    <p class="prose-p reveal">
+      そんな場面を見てきました。そして、その原因の多くは技術ではなく、「課題が整理されていないこと」や「関係者の認識が揃っていないこと」にありました。
+    </p>
+
+    <p class="prose-p reveal">
+      以前のホームページでも、私の考えや活動は伝わっていたと思います。ただ、その考えが
+    </p>
+
+    <blockquote class="prose-pullquote reveal">
+      「皆さんの仕事にどう役立つのか」
+    </blockquote>
+
+    <p class="prose-p reveal">
+      までは十分に伝えられていませんでした。
+    </p>
+
+    <p class="prose-p reveal">
+      私は、ITそのものを売りたいわけではありません。本当にやりたいのは、
+    </p>
+
+    <blockquote class="prose-pullquote reveal">
+      「現場が本来の力を発揮できる状態をつくること」
+    </blockquote>
+
+    <p class="prose-p reveal">
+      です。そのために、課題を整理し、進む方向を明確にし、必要に応じてシステムを作り、定着するところまで一緒に進めていきます。
+    </p>
+
+    <p class="prose-p reveal">
+      今回のリニューアルでは、
+    </p>
+
+    <ul class="prose-list reveal">
+      <li>ITなんでも相談</li>
+      <li>伴走支援</li>
+      <li>本格開発支援</li>
+    </ul>
+
+    <p class="prose-p reveal">
+      という形で、私がどのように皆さんの課題解決をお手伝いしているのかを整理しました。
+    </p>
+
+    <p class="prose-p reveal">
+      目指したのは、
+    </p>
+
+    <blockquote class="prose-pullquote reveal">
+      「想いを伝えるサイト」から「想いと実務をつなぐサイト」へのアップデートです。
+    </blockquote>
+
+    <hr class="prose-divider reveal">
+
+    <p class="prose-p reveal">
+      もし、「何から手を付ければいいか分からない」「話が整理できていない」そんな状況であれば、ぜひ気軽にご相談ください。
+    </p>
+
+    <!-- CTA -->
+    <div class="prose-cta reveal">
+      <p class="prose-cta-title">まずは気軽にご相談ください</p>
+      <p class="prose-cta-body">
+        「こういう相談でもいいのかな」と思うようなことから、<br>
+        お気軽にどうぞ。
+      </p>
+      <a href="../index.html#contact" class="prose-cta-link">
+        相談してみる
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- 記事一覧へ -->
+    <a href="../index.html#news" class="prose-back reveal">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+      </svg>
+      記事一覧へ
+    </a>
+
+  </div>
+</main>
+
+
+<!-- ─────────────────────────────────────────────
+     FOOTER
+───────────────────────────────────────────── -->
+<footer class="bg-gray-900 py-14 px-6">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between gap-8 mb-10">
+      <div>
+        <div class="text-xs text-gray-500 mb-1">株式会社</div>
+        <div class="text-xl font-bold text-white mb-3">業務の改善</div>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          現場が本来の価値を発揮できる仕組みを、<br>ITでつくります。
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-10">
+        <div>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">サービス</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="../it-consulting.html" class="hover:text-white transition-colors">ITなんでも相談</a></li>
+            <li><a href="../support.html"       class="hover:text-white transition-colors">伴走型改善支援</a></li>
+            <li><a href="../development.html"   class="hover:text-white transition-colors">本格開発支援</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">会社情報</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="../about.html"         class="hover:text-white transition-colors">代表について</a></li>
+            <li><a href="../index.html#process" class="hover:text-white transition-colors">進め方</a></li>
+            <li><a href="../index.html#contact" class="hover:text-white transition-colors">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">その他</p>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="resource-investment.html" class="hover:text-white transition-colors">リソース投資への応援</a></li>
+            <li><a href="../privacy.html"  class="hover:text-white transition-colors">プライバシーポリシー</a></li>
+            <li><a href="../tokusho.html"  class="hover:text-white transition-colors">特定商取引法に基づく表記</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 pt-6">
+      <p class="text-xs text-gray-600">© 2026 株式会社 業務の改善. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('shadow-sm', window.scrollY > 20);
+  }, { passive: true });
+
+  document.getElementById('mobile-toggle').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+</script>
+
+</body>
+</html>
